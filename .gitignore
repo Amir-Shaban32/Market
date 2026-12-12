@@ -1,0 +1,16 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# OS / editors
+.DS_Store
+.idea
+.vscode
+
+# Build output (not used by this static site)
+dist
+coverage

@@ -1,0 +1,242 @@
+/* ===== MARKET THEME (Bootstrap 5.3 overrides + custom components) ===== */
+:root {
+  --bs-primary: #1e7a4c;
+  --bs-primary-rgb: 30, 122, 76;
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #1a1f1c;
+  --bs-secondary-color: #5c6660;
+  --bs-border-color: #e3e8e5;
+  --bs-link-color: #1e7a4c;
+  --bs-link-color-rgb: 30, 122, 76;
+  --bs-link-hover-color: #17613c;
+  --bs-link-hover-color-rgb: 23, 97, 60;
+  --bs-danger: #b3362b;
+  --bs-border-radius: 0.625rem;
+  --bs-body-font-family: 'Manrope', system-ui, sans-serif;
+  --mk-tint: #f1f8f4;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bs-body-font-family);
+  background: var(--bs-body-bg);
+}
+
+#site-header,
+#site-footer {
+  flex: 0 0 auto;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-font-weight: 600;
+}
+
+.btn-sm {
+  --bs-btn-padding-y: 0.35rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1e7a4c;
+  --bs-btn-border-color: #1e7a4c;
+  --bs-btn-hover-bg: #17613c;
+  --bs-btn-hover-border-color: #17613c;
+  --bs-btn-active-bg: #124d30;
+  --bs-btn-active-border-color: #124d30;
+  --bs-btn-disabled-bg: #1e7a4c;
+  --bs-btn-disabled-border-color: #1e7a4c;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #1e7a4c;
+  --bs-btn-border-color: #1e7a4c;
+  --bs-btn-hover-bg: #1e7a4c;
+  --bs-btn-hover-border-color: #1e7a4c;
+  --bs-btn-active-bg: #17613c;
+  --bs-btn-disabled-color: #1e7a4c;
+  --bs-btn-disabled-border-color: #1e7a4c;
+}
+
+.form-control:focus,
+.form-select:focus,
+.mk-focus {
+  border-color: #1e7a4c;
+  box-shadow: 0 0 0 0.25rem rgba(30, 122, 76, 0.25);
+}
+
+.pagination {
+  --bs-pagination-color: #1e7a4c;
+  --bs-pagination-active-bg: #1e7a4c;
+  --bs-pagination-active-border-color: #1e7a4c;
+}
+
+.card {
+  --bs-card-bg: #fff;
+  --bs-card-border-radius: 0.875rem;
+}
+
+.mk-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+  color: #1e7a4c !important;
+}
+
+.mk-tint {
+  background: var(--mk-tint);
+}
+
+.mk-img {
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  background: #f4f6f5;
+  color: #5c6660;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.mk-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #f4f6f5;
+}
+
+.mk-card {
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.mk-card:hover {
+  box-shadow: 0 0.25rem 1rem rgba(26, 31, 28, 0.08);
+}
+
+a.mk-card,
+a.mk-card:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mk-pending {
+  background: #eef0ef;
+  color: #4a524d;
+}
+.mk-processing {
+  background: #e3eefb;
+  color: #1b4f8a;
+}
+.mk-shipped {
+  background: #ece7fa;
+  color: #4b3a8f;
+}
+.mk-delivered {
+  background: #ddf1e4;
+  color: #1e6b3a;
+}
+.mk-cancelled {
+  background: #fbe4e2;
+  color: #9b2c23;
+}
+
+.mk-header {
+  background: #0f4f3a;
+  color: #fff;
+}
+
+.mk-subnav {
+  background: #176349;
+}
+
+.mk-header .mk-brand,
+.mk-link {
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.mk-link {
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.16);
+  --bs-btn-active-border-color: #fff;
+  white-space: nowrap;
+}
+
+.mk-link.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+}
+
+.mk-cat {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 9rem;
+  background-color: #f4f6f5;
+}
+
+.mk-search {
+  --bs-btn-bg: #8fe0b5;
+  --bs-btn-border-color: #8fe0b5;
+  --bs-btn-color: #0b3527;
+  --bs-btn-hover-bg: #a9eac7;
+  --bs-btn-hover-color: #0b3527;
+  --bs-btn-hover-border-color: #a9eac7;
+  --bs-btn-active-bg: #79d3a4;
+  --bs-btn-active-border-color: #79d3a4;
+  --bs-btn-active-color: #0b3527;
+}
+
+.mk-subnav .container {
+  scrollbar-width: thin;
+}
+
+#toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+}
+
+#toast-stack .toast {
+  box-shadow: 0 0.5rem 1.5rem rgba(26, 31, 28, 0.18);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid rgba(30, 122, 76, 0.45);
+  outline-offset: 2px;
+}
+
+.mk-header a:focus-visible,
+.mk-header .btn:focus-visible {
+  outline-color: #8fe0b5;
+}
+
+@media (max-width: 575.98px) {
+  .mk-cat {
+    max-width: 7.5rem;
+  }
+}

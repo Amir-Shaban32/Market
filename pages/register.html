@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — Market</title>
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../vendor/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/market.css">
+  </head>
+  <body data-page="register" data-root="../">
+    <div id="site-header"></div>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+          <section class="card p-4">
+            <h1 class="h3 mb-3">Create account</h1>
+            <div id="register-error" aria-live="polite"></div>
+            <form id="register-form" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="register-name">Full name</label>
+                <input id="register-name" name="name" type="text" class="form-control" placeholder="Your name" autocomplete="name" aria-describedby="register-name-error" required>
+                <div id="register-name-error" class="invalid-feedback">Enter your full name.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="register-email">Email</label>
+                <input id="register-email" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-describedby="register-email-error" required>
+                <div id="register-email-error" class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" class="form-control" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="register-password-error" required>
+                <div id="register-password-error" class="invalid-feedback">Password must be at least 8 characters.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="register-confirm">Confirm password</label>
+                <input id="register-confirm" name="confirm" type="password" class="form-control" placeholder="Repeat password" autocomplete="new-password" aria-describedby="register-confirm-error" required>
+                <div id="register-confirm-error" class="invalid-feedback">Passwords do not match.</div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Create account</button>
+            </form>
+            <p class="small text-center mt-3 mb-0">Already have an account? <a class="btn btn-link btn-sm p-0 align-baseline" href="login.html">Log in</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

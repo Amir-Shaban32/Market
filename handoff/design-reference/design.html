@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Market storefront, stage 1</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/9b3a56d0d7a2d94da54798380e7a3fe2">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* ===== MARKET CUSTOM CSS (copy to market.css) ===== */
+:root{--bs-primary:#1E7A4C;--bs-primary-rgb:30,122,76;--bs-body-bg:#FFFFFF;--bs-body-color:#1A1F1C;--bs-secondary-color:#5C6660;--bs-border-color:#E3E8E5;--bs-link-color:#1E7A4C;--bs-link-color-rgb:30,122,76;--bs-link-hover-color:#17613C;--bs-link-hover-color-rgb:23,97,60;--bs-danger:#B3362B;--bs-border-radius:.625rem;--bs-body-font-family:'Manrope',system-ui,sans-serif;--mk-tint:#F1F8F4}
+body{margin:0;font-family:var(--bs-body-font-family)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.btn{--bs-btn-padding-y:.6rem;--bs-btn-font-weight:600}
+.btn-sm{--bs-btn-padding-y:.35rem}
+.btn-primary{--bs-btn-bg:#1E7A4C;--bs-btn-border-color:#1E7A4C;--bs-btn-hover-bg:#17613C;--bs-btn-hover-border-color:#17613C;--bs-btn-active-bg:#124D30;--bs-btn-active-border-color:#124D30;--bs-btn-disabled-bg:#1E7A4C;--bs-btn-disabled-border-color:#1E7A4C}
+.btn-outline-primary{--bs-btn-color:#1E7A4C;--bs-btn-border-color:#1E7A4C;--bs-btn-hover-bg:#1E7A4C;--bs-btn-hover-border-color:#1E7A4C;--bs-btn-active-bg:#17613C;--bs-btn-disabled-color:#1E7A4C;--bs-btn-disabled-border-color:#1E7A4C}
+.form-control:focus,.form-select:focus,.mk-focus{border-color:#1E7A4C;box-shadow:0 0 0 .25rem rgba(30,122,76,.25)}
+.pagination{--bs-pagination-color:#1E7A4C;--bs-pagination-active-bg:#1E7A4C;--bs-pagination-active-border-color:#1E7A4C}
+.card{--bs-card-bg:#fff;--bs-card-border-radius:.875rem}
+.mk-brand{font-weight:700;font-size:1.5rem;letter-spacing:-.04em;color:#1E7A4C!important}
+.mk-tint{background:var(--mk-tint)}
+.mk-img{background:#F4F6F5;color:#5C6660;display:flex;align-items:center;justify-content:center}
+.mk-card:hover{box-shadow:0 .25rem 1rem rgba(26,31,28,.08)}
+.mk-pending{background:#EEF0EF;color:#4A524D}.mk-processing{background:#E3EEFB;color:#1B4F8A}.mk-shipped{background:#ECE7FA;color:#4B3A8F}.mk-delivered{background:#DDF1E4;color:#1E6B3A}.mk-cancelled{background:#FBE4E2;color:#9B2C23}
+.mk-header{background:#0F4F3A;color:#fff}
+.mk-subnav{background:#176349}
+.mk-header .mk-brand,.mk-link{color:#fff!important;text-decoration:none}
+.mk-link{--bs-btn-hover-border-color:#fff;--bs-btn-active-border-color:#fff;white-space:nowrap}
+.mk-link.active{border-color:#fff}
+.mk-cat{flex:0 0 auto!important;width:auto!important;max-width:9rem;background-color:#F4F6F5}
+.mk-search{--bs-btn-bg:#8FE0B5;--bs-btn-border-color:#8FE0B5;--bs-btn-color:#0B3527;--bs-btn-hover-bg:#A9EAC7;--bs-btn-hover-color:#0B3527;--bs-btn-active-bg:#79D3A4}
+/* ===== END ===== */
+</style>
+</helmet>
+<div class="d-flex flex-wrap justify-content-center gap-2 p-2 border-bottom bg-white">
+  <div class="btn-group flex-wrap" role="group" aria-label="Screen">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for>
+  </div>
+</div>
+<div style="{{ frame }}">
+
+<header class="mk-header">
+  <div class="container d-flex flex-wrap align-items-center gap-3 py-2">
+    <button type="button" class="btn btn-link mk-brand p-0" onClick="{{ goHome }}">Market</button>
+    <div class="small lh-sm d-none d-lg-block">Deliver to<br><strong>Egypt</strong></div>
+    <div class="input-group col-12 col-md flex-grow-1 order-3 order-md-2">
+      <select class="form-select mk-cat" aria-label="Search category" value="{{ cat }}" onChange="{{ setCat }}"><option value="All">All</option><option>PC &amp; Accessories</option><option>Gaming</option><option>Men's Clothing</option><option>Women's Clothing</option><option>Gym &amp; Fitness</option><option>Home &amp; Kitchen</option><option>Beauty</option><option>Books</option></select>
+      <input type="search" class="form-control" aria-label="Search products" placeholder="Search Market" value="{{ q }}" onChange="{{ setQ }}" onKeyDown="{{ enter }}">
+      <button type="button" class="btn mk-search px-3" aria-label="Search" onClick="{{ goCatalog }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></button>
+    </div>
+    <div class="d-flex align-items-center gap-1 ms-auto order-2 order-md-3">
+      <button type="button" class="btn btn-sm mk-link text-start lh-sm" onClick="{{ goAccount }}">Hello, {{ hello }}<br><strong>Account</strong></button>
+      <button type="button" class="btn btn-sm mk-link text-start lh-sm d-none d-md-block" onClick="{{ goOrders }}">My<br><strong>Orders</strong></button>
+      <button type="button" class="btn btn-sm mk-link d-flex align-items-center gap-1" onClick="{{ goCart }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h3l3 12h11l3-8H6"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg><span class="badge text-bg-light">{{ cart }}</span><strong>Cart</strong></button>
+    </div>
+  </div>
+  <nav class="mk-subnav" aria-label="Categories"><div class="container d-flex gap-1 py-1 overflow-auto"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="9"><button type="button" class="{{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></nav>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main>
+  <section class="container pt-3">
+    <div class="mk-tint rounded-4 p-4"><div class="row align-items-center g-3">
+      <div class="col-md-7"><h1 class="h2">Everything you need, in one place</h1><p class="text-secondary">Tech, fashion, fitness, home and more.</p><button type="button" class="btn btn-primary" onClick="{{ goCatalog }}">Shop now</button></div>
+      <div class="col-md-5"><div class="ratio ratio-21x9"><div class="mk-img rounded-3">Hero image</div></div></div>
+    </div></div>
+  </section>
+  <div class="container py-4">
+    <h2 class="h4 mb-3">Shop by category</h2>
+    <div class="row g-3 mb-4"><sc-for list="{{ tiles }}" as="c" hint-placeholder-count="8"><div class="col-6 col-md-3"><button type="button" class="card mk-card w-100 h-100 p-2 text-start" onClick="{{ c.pick }}"><span class="ratio ratio-16x9 d-block"><span class="mk-img rounded">Image</span></span><span class="fw-semibold mt-2">{{ c.label }}</span></button></div></sc-for></div>
+    <h2 class="h4 mb-3">New this week</h2>
+    <div class="row g-3">
+      <sc-for list="{{ featured }}" as="p" hint-placeholder-count="4">
+        <div class="col-6 col-lg-3"><article class="card mk-card h-100">
+          <div class="ratio ratio-4x3"><div class="mk-img card-img-top">{{ p.cat }}</div></div>
+          <div class="card-body d-flex flex-column p-3"><h3 class="h6">{{ p.name }}</h3><p class="fw-bold mb-1">{{ p.priceText }}</p><p class="{{ p.stockCls }}">{{ p.stockText }}</p><button type="button" class="btn btn-link btn-sm p-0 mb-2 text-start" onClick="{{ p.view }}">View details</button><button type="button" class="btn btn-sm btn-primary mt-auto" onClick="{{ p.add }}" disabled="{{ p.out }}">Add to cart</button></div>
+        </article></div>
+      </sc-for>
+    </div>
+    <div class="row g-3 mt-4 border-top pt-3">
+      <div class="col-md-4"><h3 class="h6">Free delivery</h3><p class="text-secondary small">On orders over EGP 1,500.</p></div>
+      <div class="col-md-4"><h3 class="h6">14-day returns</h3><p class="text-secondary small">Send it back if it does not fit.</p></div>
+      <div class="col-md-4"><h3 class="h6">Cash on delivery</h3><p class="text-secondary small">Pay when your order arrives.</p></div>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <h1 class="h2">Shop</h1>
+  <div class="row g-2 mb-3">
+        <div class="col-6 col-md-3"><select class="form-select" aria-label="Category" value="{{ cat }}" onChange="{{ setCat }}"><option value="All">All</option><option>PC &amp; Accessories</option><option>Gaming</option><option>Men's Clothing</option><option>Women's Clothing</option><option>Gym &amp; Fitness</option><option>Home &amp; Kitchen</option><option>Beauty</option><option>Books</option></select></div>
+    <div class="col-6 col-md-3"><select class="form-select" aria-label="Sort by" value="{{ sort }}" onChange="{{ setSort }}"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+  </div>
+  <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+    <span class="text-secondary small" aria-live="polite">{{ countText }}</span>
+    <div class="d-flex gap-1 align-items-center small">Demo state: <sc-for list="{{ demos }}" as="d" hint-placeholder-count="4"><button type="button" class="{{ d.cls }}" onClick="{{ d.pick }}">{{ d.label }}</button></sc-for></div>
+  </div>
+  <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+    <div class="text-center mb-3"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading</span></div></div>
+    <div class="row g-3" aria-hidden="true"><sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="3"><div class="col-6 col-lg-4"><div class="card placeholder-glow"><div class="ratio ratio-4x3"><span class="placeholder bg-secondary"></span></div><div class="card-body"><span class="placeholder col-8"></span> <span class="placeholder col-4"></span></div></div></div></sc-for></div>
+  </sc-if>
+  <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2" role="alert">We could not load products. Check your connection.<button type="button" class="btn btn-sm btn-outline-danger" onClick="{{ reset }}">Try again</button></div></sc-if>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="text-center py-5"><h2 class="h5">No products found</h2><p class="text-secondary">Try another word or category.</p><button type="button" class="btn btn-primary" onClick="{{ reset }}">Clear filters</button></div></sc-if>
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+    <div class="row g-3">
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
+        <div class="col-6 col-lg-4"><article class="card mk-card h-100">
+          <div class="ratio ratio-4x3"><div class="mk-img card-img-top">{{ p.cat }}</div></div>
+          <div class="card-body d-flex flex-column p-3"><h2 class="h6">{{ p.name }}</h2><p class="fw-bold mb-1">{{ p.priceText }}</p><p class="{{ p.stockCls }}">{{ p.stockText }}</p><button type="button" class="btn btn-link btn-sm p-0 mb-2 text-start" onClick="{{ p.view }}">View details</button><button type="button" class="btn btn-sm btn-primary mt-auto" onClick="{{ p.add }}" disabled="{{ p.out }}">Add to cart</button></div>
+        </article></div>
+      </sc-for>
+    </div>
+    <nav class="mt-4" aria-label="Pages"><ul class="pagination justify-content-center"><sc-for list="{{ pages }}" as="g" hint-placeholder-count="2"><li class="{{ g.cls }}"><button type="button" class="page-link" onClick="{{ g.pick }}">{{ g.n }}</button></li></sc-for></ul></nav>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <button type="button" class="btn btn-link px-0 mb-2" onClick="{{ goCatalog }}">Back to shop</button>
+  <div class="row g-4">
+    <div class="col-lg-6"><div class="ratio ratio-1x1"><div class="mk-img rounded-4">Product image</div></div></div>
+    <div class="col-lg-6">
+      <span class="badge mk-tint text-dark mb-2">{{ sel.cat }}</span>
+      <h1 class="h2">{{ sel.name }}</h1>
+      <p class="fs-3 fw-bold">{{ sel.priceText }}</p>
+      <p class="{{ sel.stockCls }}">{{ sel.stockText }}</p>
+      <p class="text-secondary">{{ sel.desc }}</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <div class="input-group w-auto" role="group" aria-label="Quantity">
+          <button type="button" class="btn btn-outline-secondary" aria-label="Decrease" onClick="{{ dec }}" disabled="{{ atMin }}">−</button>
+          <output class="input-group-text bg-white px-4">{{ qty }}</output>
+          <button type="button" class="btn btn-outline-secondary" aria-label="Increase" onClick="{{ inc }}" disabled="{{ atMax }}">+</button>
+        </div>
+        <button type="button" class="btn btn-primary px-4" onClick="{{ add }}" disabled="{{ soldOut }}">Add to cart</button>
+      </div>
+      <sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><div class="toast show mt-3" role="status"><div class="toast-body">Added to your cart.</div></div></sc-if>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <h1 class="h2 mb-3">Your cart</h1>
+  <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><div class="card text-center p-5"><h2 class="h5">Your cart is empty</h2><p class="text-secondary">Items you add show up here.</p><div><button type="button" class="btn btn-primary" onClick="{{ goCatalog }}">Start shopping</button></div></div></sc-if>
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+        <div class="card p-3 mb-2"><div class="row align-items-center g-2">
+          <div class="col-3 col-md-2"><div class="ratio ratio-1x1"><div class="mk-img rounded small">img</div></div></div>
+          <div class="col-9 col-md-4"><strong>{{ r.name }}</strong><br><span class="small text-secondary">{{ r.unit }}</span></div>
+          <div class="col-6 col-md-3"><div class="btn-group btn-group-sm" role="group" aria-label="Quantity"><button type="button" class="btn btn-outline-secondary" aria-label="Decrease" onClick="{{ r.dec }}" disabled="{{ r.atMin }}">−</button><span class="btn btn-outline-secondary px-3 disabled">{{ r.qty }}</span><button type="button" class="btn btn-outline-secondary" aria-label="Increase" onClick="{{ r.inc }}" disabled="{{ r.atMax }}">+</button></div></div>
+          <div class="col-3 col-md-2 fw-bold text-md-end">{{ r.line }}</div>
+          <div class="col-3 col-md-1 text-end"><button type="button" class="btn btn-link btn-sm text-danger p-0" onClick="{{ r.remove }}">Remove</button></div>
+        </div></div>
+      </sc-for>
+    </div>
+    <div class="col-lg-4"><aside class="card p-3" aria-label="Order summary">
+      <h2 class="h5">Order summary</h2>
+      <div class="d-flex justify-content-between"><span class="text-secondary">Subtotal ({{ count }} items)</span><span>{{ cartTotal }}</span></div>
+      <div class="d-flex justify-content-between fw-bold fs-5 border-top mt-2 pt-2"><span>Total</span><span>{{ cartTotal }}</span></div>
+      <button type="button" class="btn btn-primary w-100 mt-3" onClick="{{ goCheckout }}">Checkout</button>
+      <p class="small text-secondary mt-2 mb-0">Pay when your order arrives.</p>
+    </aside></div>
+  </div>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <sc-if value="{{ isPlaced }}" hint-placeholder-val="{{ false }}"><div class="text-center py-5">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3.2 3.2L17 9"></path></svg>
+    <h1 class="h2 mt-3">Thank you, your order is placed</h1>
+    <p class="text-secondary">Order {{ placedId }}. You can pay when it arrives.</p>
+    <div class="d-flex justify-content-center gap-2"><button type="button" class="btn btn-primary" onClick="{{ goOrders }}">View my orders</button><button type="button" class="btn btn-outline-primary" onClick="{{ goCatalog }}">Continue shopping</button></div>
+  </div></sc-if>
+  <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}"><div class="card text-center p-5"><h2 class="h5">Nothing to check out</h2><p class="text-secondary">Add something to your cart first.</p><div><button type="button" class="btn btn-primary" onClick="{{ goCatalog }}">Start shopping</button></div></div></sc-if>
+  <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+  <h1 class="h2 mb-3">Checkout</h1>
+  <div class="row g-4">
+    <div class="col-lg-7"><section class="card p-3 p-md-4"><h2 class="h5 mb-3">Shipping details</h2>
+      <sc-for list="{{ fields }}" as="x" hint-placeholder-count="4"><div class="mb-3"><label class="form-label" for="{{ x.id }}">{{ x.label }}</label><input id="{{ x.id }}" type="{{ x.type }}" class="{{ x.cls }}" placeholder="{{ x.ph }}" value="{{ x.value }}" onChange="{{ x.on }}"><div class="invalid-feedback">{{ x.msg }}</div></div></sc-for>
+    </section></div>
+    <div class="col-lg-5"><aside class="card p-3" aria-label="Order summary"><h2 class="h5">Order summary</h2>
+      <sc-for list="{{ checkoutLines }}" as="l" hint-placeholder-count="2"><div class="d-flex justify-content-between small py-1"><span>{{ l.name }} <span class="text-secondary">{{ l.qtyText }}</span></span><span>{{ l.line }}</span></div></sc-for>
+      <div class="d-flex justify-content-between fw-bold fs-5 border-top mt-2 pt-2"><span>Total</span><span>{{ cartTotal }}</span></div>
+      <button type="button" class="btn btn-primary w-100 mt-3" onClick="{{ place }}">Place order</button>
+      <p class="small text-secondary mt-2 mb-0">Pay when your order arrives.</p>
+    </aside></div>
+  </div>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <h1 class="h2 mb-3">My orders</h1>
+  <sc-for list="{{ ordShown }}" as="r" hint-placeholder-count="3">
+    <article class="card p-3 mb-2"><div class="row align-items-center g-2">
+      <div class="col-6 col-md-2 fw-bold">{{ r.id }}</div>
+      <div class="col-6 col-md-2 small text-secondary">{{ r.date }}</div>
+      <div class="col-4 col-md-2 fw-bold">{{ r.total }}</div>
+      <div class="col-8 col-md-4 d-flex gap-1"><span class="{{ r.payCls }}">{{ r.pay }}</span><span class="{{ r.statusCls }}">{{ r.status }}</span></div>
+      <div class="col-12 col-md-2 text-md-end"><button type="button" class="btn btn-sm btn-outline-primary" onClick="{{ r.view }}">View</button></div>
+    </div></article>
+  </sc-for>
+  <nav class="mt-3" aria-label="Pages"><ul class="pagination justify-content-center"><sc-for list="{{ oPages }}" as="g" hint-placeholder-count="2"><li class="{{ g.cls }}"><button type="button" class="page-link" onClick="{{ g.pick }}">{{ g.n }}</button></li></sc-for></ul></nav>
+</main>
+</sc-if>
+
+<sc-if value="{{ isOrder }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <button type="button" class="btn btn-link px-0 mb-2" onClick="{{ goOrders }}">Back to my orders</button>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><h1 class="h2 mb-0">Order {{ cur.id }}</h1><span class="{{ cur.statusCls }}">{{ cur.status }}</span></div>
+  <div class="row g-4">
+    <div class="col-lg-8"><section class="card p-3"><h2 class="h5">Items</h2>
+      <sc-for list="{{ cur.items }}" as="i" hint-placeholder-count="2"><div class="d-flex justify-content-between border-top py-2"><span>{{ i.name }} <span class="small text-secondary">{{ i.qtyText }}</span></span><span>{{ i.line }}</span></div></sc-for>
+      <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2"><span>Total</span><span>{{ cur.total }}</span></div>
+    </section></div>
+    <div class="col-lg-4"><aside class="card p-3"><h2 class="h5">Details</h2>
+      <p class="mb-1 small text-secondary">Placed on</p><p>{{ cur.date }}</p>
+      <p class="mb-1 small text-secondary">Payment</p><p><span class="{{ cur.payCls }}">{{ cur.pay }}</span></p>
+      <p class="mb-1 small text-secondary">Ship to</p><p class="mb-0">{{ cur.address }}<br>{{ cur.phone }}</p>
+      <sc-if value="{{ canCancel }}" hint-placeholder-val="{{ false }}"><div class="border-top mt-3 pt-3">
+        <sc-if value="{{ notConfirm }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-outline-danger w-100" onClick="{{ ask }}">Cancel order</button></sc-if>
+        <sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}"><div class="alert alert-danger mb-0" role="alert">Cancel this order?<div class="d-flex gap-2 mt-2"><button type="button" class="btn btn-sm btn-danger" onClick="{{ doCancel }}">Yes, cancel</button><button type="button" class="btn btn-sm btn-outline-secondary" onClick="{{ keep }}">Keep order</button></div></div></sc-if>
+      </div></sc-if>
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><p class="small text-secondary border-top mt-3 pt-3 mb-0">This order can no longer be cancelled.</p></sc-if>
+    </aside></div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+<main class="container py-5"><div class="row justify-content-center"><div class="col-md-8 col-lg-5"><section class="card p-4">
+  <h1 class="h3 mb-3">Log in</h1>
+  <sc-for list="{{ loginFields }}" as="x" hint-placeholder-count="2"><div class="mb-3"><label class="form-label" for="{{ x.id }}">{{ x.label }}</label><input id="{{ x.id }}" type="{{ x.type }}" class="{{ x.cls }}" placeholder="{{ x.ph }}" value="{{ x.value }}" onChange="{{ x.on }}"><div class="invalid-feedback">{{ x.msg }}</div></div></sc-for>
+  <button type="button" class="btn btn-primary w-100" onClick="{{ doLogin }}">Log in</button>
+  <p class="small text-center mt-3 mb-0">New to Market? <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onClick="{{ goRegister }}">Create an account</button></p>
+</section></div></div></main>
+</sc-if>
+
+<sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+<main class="container py-5"><div class="row justify-content-center"><div class="col-md-8 col-lg-5"><section class="card p-4">
+  <h1 class="h3 mb-3">Create account</h1>
+  <sc-for list="{{ regFields }}" as="x" hint-placeholder-count="4"><div class="mb-3"><label class="form-label" for="{{ x.id }}">{{ x.label }}</label><input id="{{ x.id }}" type="{{ x.type }}" class="{{ x.cls }}" placeholder="{{ x.ph }}" value="{{ x.value }}" onChange="{{ x.on }}"><div class="invalid-feedback">{{ x.msg }}</div></div></sc-for>
+  <button type="button" class="btn btn-primary w-100" onClick="{{ doRegister }}">Create account</button>
+  <p class="small text-center mt-3 mb-0">Already have an account? <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onClick="{{ goLogin }}">Log in</button></p>
+</section></div></div></main>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <h1 class="h2 mb-3">My profile</h1>
+  <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}"><div class="card text-center p-5"><h2 class="h5">You are not logged in</h2><p class="text-secondary">Log in to see your account.</p><div><button type="button" class="btn btn-primary" onClick="{{ goLogin }}">Log in</button></div></div></sc-if>
+  <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}"><div class="row"><div class="col-lg-6"><section class="card p-4">
+    <div class="d-flex align-items-center gap-3 mb-3"><div class="rounded-circle mk-tint text-primary fw-bold fs-4 d-flex align-items-center justify-content-center" style="width:56px;height:56px">{{ initial }}</div><div><h2 class="h5 mb-0">{{ u.name }}</h2><span class="small text-secondary">{{ u.email }}</span></div></div>
+    <dl class="row mb-3"><dt class="col-5 text-secondary fw-normal">Full name</dt><dd class="col-7">{{ u.name }}</dd><dt class="col-5 text-secondary fw-normal">Email</dt><dd class="col-7">{{ u.email }}</dd><dt class="col-5 text-secondary fw-normal">Member since</dt><dd class="col-7">Dec 2026</dd></dl>
+    <div class="d-flex gap-2"><button type="button" class="btn btn-primary" onClick="{{ goOrders }}">My orders</button><button type="button" class="btn btn-outline-secondary" onClick="{{ logout }}">Log out</button></div>
+  </section></div></div></sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ false }}">
+<main class="container py-5 text-center"><p class="display-1 fw-bold text-primary mb-0">404</p><h1 class="h3">Page not found</h1><p class="text-secondary">The page you are looking for does not exist or was moved.</p><div class="d-flex justify-content-center gap-2"><button type="button" class="btn btn-primary" onClick="{{ goHome }}">Back to home</button><button type="button" class="btn btn-outline-primary" onClick="{{ goCatalog }}">Browse the shop</button></div></main>
+</sc-if>
+
+<sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}">
+<main class="container py-4">
+  <h1 class="h2">Design system</h1>
+  <div class="row g-2 mb-4"><sc-for list="{{ colors }}" as="k" hint-placeholder-count="8"><div class="col-6 col-md-3"><div class="card overflow-hidden"><div style="{{ k.sw }}"></div><div class="p-2 small"><strong>{{ k.name }}</strong> {{ k.hex }}<br><code>{{ k.v }}</code></div></div></div></sc-for></div>
+  <h2 class="h5">Type: Manrope</h2>
+  <p class="display-5 fw-bold mb-0">Display 48</p><p class="h2 mb-0">Heading 2, 32</p><p class="h5 mb-0">Heading 5, 20</p><p class="mb-0">Body 16 / 1.5</p><p class="small text-secondary">Caption 14</p>
+  <p>Spacing: Bootstrap steps 1–5 (cards p-3, sections py-4/py-5, grid g-3). Radius: 10px controls, 14px cards. Shadow: none at rest, one soft level on card hover.</p>
+  <h2 class="h5 mt-4">Buttons</h2>
+  <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary">Primary</button><button type="button" class="btn btn-outline-primary">Outline</button><button type="button" class="btn btn-primary" disabled="{{ true }}">Disabled</button><button type="button" class="btn btn-primary" disabled="{{ true }}"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Saving</button></div>
+  <h2 class="h5 mt-4">Fields</h2>
+  <div class="row g-2">
+    <div class="col-md-4"><label class="form-label" for="a">Default</label><input id="a" class="form-control" placeholder="you@example.com"></div>
+    <div class="col-md-4"><label class="form-label" for="b">Focus</label><input id="b" class="form-control mk-focus" placeholder="you@example.com"></div>
+    <div class="col-md-4"><label class="form-label" for="c">Error</label><input id="c" class="form-control is-invalid" placeholder="010" aria-describedby="ce"><div id="ce" class="invalid-feedback">Enter an 11-digit phone number.</div></div>
+  </div>
+  <h2 class="h5 mt-4">Order status</h2>
+  <div class="d-flex flex-wrap gap-2"><span class="badge rounded-pill mk-pending">Pending</span><span class="badge rounded-pill mk-processing">Processing</span><span class="badge rounded-pill mk-shipped">Shipped</span><span class="badge rounded-pill mk-delivered">Delivered</span><span class="badge rounded-pill mk-cancelled">Cancelled</span></div>
+  <h2 class="h5 mt-4">Feedback</h2>
+  <div class="alert alert-success" role="status">Order placed.</div>
+  <div class="alert alert-danger" role="alert">Something went wrong. Try again.</div>
+  <div class="toast show mb-3"><div class="toast-body">Toast: added to your cart.</div></div>
+  <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading</span></div>
+  <p class="placeholder-glow mt-2"><span class="placeholder col-7"></span> <span class="placeholder col-4"></span></p>
+  <ul class="pagination"><li class="page-item disabled"><span class="page-link">Prev</span></li><li class="page-item active"><span class="page-link">1</span></li><li class="page-item"><span class="page-link">2</span></li></ul>
+  <div class="card text-center p-4 mb-3"><h3 class="h6">Your cart is empty</h3><p class="small text-secondary">Items you add show up here.</p><div><button type="button" class="btn btn-sm btn-primary" onClick="{{ goCatalog }}">Start shopping</button></div></div>
+  <h2 class="h5 mt-4">CartItemRow</h2>
+  <div class="card p-3"><div class="row align-items-center g-2"><div class="col-3 col-md-1"><div class="ratio ratio-1x1"><div class="mk-img rounded small">img</div></div></div><div class="col-9 col-md-5"><strong>Linen Throw</strong><br><span class="small text-secondary">EGP 890</span></div><div class="col-6 col-md-3"><div class="btn-group btn-group-sm"><button type="button" class="btn btn-outline-secondary" aria-label="Decrease">−</button><span class="btn btn-outline-secondary">2</span><button type="button" class="btn btn-outline-secondary" aria-label="Increase">+</button></div></div><div class="col-3 col-md-2 fw-bold">EGP 1,780</div><div class="col-3 col-md-1"><button type="button" class="btn btn-link btn-sm text-danger p-0">Remove</button></div></div></div>
+</main>
+</sc-if>
+
+<footer class="border-top bg-white py-4 mt-4"><div class="container d-flex flex-wrap align-items-center justify-content-between gap-2"><span class="mk-brand">Market</span><div class="d-flex flex-wrap"><button type="button" class="btn btn-link btn-sm" onClick="{{ goHome }}">Home</button><button type="button" class="btn btn-link btn-sm" onClick="{{ goCatalog }}">Shop</button><button type="button" class="btn btn-link btn-sm" onClick="{{ goOrders }}">My orders</button><button type="button" class="btn btn-link btn-sm" onClick="{{ goAccount }}">Account</button></div><span class="small text-secondary">A college web-development project, 2026.</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+  state = { screen:'home', mobile:false, open:false, q:'', cat:'All', sort:'new', page:1, demo:'Loaded', id:0, qty:1, user:null, auth:{ name:'', email:'', password:'', confirm:'' }, authSubmitted:false, ordersPage:1, cartItems:[{id:0,qty:2},{id:2,qty:1}], added:false, f:{name:'',address:'',city:'',phone:''}, submitted:false, placed:0, oid:1042, confirm:false, orders:[{id:1044,date:'11 Dec 2026',status:'pending',pay:'Unpaid',address:'12 El Gomhoria St, Mansoura',phone:'01012345678',items:[{name:'Wireless Mouse',qty:1,price:450}]},{id:1043,date:'08 Dec 2026',status:'processing',pay:'Unpaid',address:'12 El Gomhoria St, Mansoura',phone:'01012345678',items:[{name:'Yoga Mat',qty:1,price:380},{name:'Stoneware Mug Set',qty:2,price:420}]},{id:1042,date:'02 Dec 2026',status:'shipped',pay:'Unpaid',address:'12 El Gomhoria St, Mansoura',phone:'01012345678',items:[{name:'Mechanical Keyboard',qty:1,price:1650}]},{id:1041,date:'18 Nov 2026',status:'delivered',pay:'Paid',address:'12 El Gomhoria St, Mansoura',phone:'01012345678',items:[{name:'Cotton T-Shirt',qty:2,price:320},{name:'Paperback Novel',qty:1,price:180}]},{id:1040,date:'02 Nov 2026',status:'cancelled',pay:'Unpaid',address:'12 El Gomhoria St, Mansoura',phone:'01012345678',items:[{name:'Gaming Headset',qty:1,price:1200}]}] };
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const go = (screen) => () => set({ screen, open:false, added:false, placed:0, confirm:false, submitted:false, authSubmitted:false, auth:{ name:'', email:'', password:'', confirm:'' } });
+    const addTo = (l, id, n) => l.find(i => i.id === id) ? l.map(i => i.id === id ? { ...i, qty:i.qty+n } : i) : l.concat({ id, qty:n });
+    const money = (n) => 'EGP ' + n.toLocaleString('en-US');
+    const sum = (items) => items.reduce((t, i) => t + i.price * i.qty, 0);
+    const btn = (on) => 'btn btn-sm ' + (on ? 'btn-primary' : 'btn-outline-primary');
+    const data = [["Wireless Mouse","PC & Accessories",450,18],["Wireless Controller","Gaming",1900,7],["Cotton T-Shirt","Men\u0027s Clothing",320,30],["Linen Dress","Women\u0027s Clothing",890,3],["Adjustable Dumbbell","Gym & Fitness",1450,5],["Stoneware Mug Set","Home & Kitchen",420,24],["Mechanical Keyboard","PC & Accessories",1650,9],["Gaming Headset","Gaming",1200,0],["Face Care Set","Beauty",540,12],["Paperback Novel","Books",180,40],["Denim Jacket","Men\u0027s Clothing",980,6],["Yoga Mat","Gym & Fitness",380,2]];
+    const all = data.map(([name,cat,price,stock], id) => ({ id, name, cat, price, stock,
+      priceText:'EGP ' + price.toLocaleString('en-US'),
+      stockText: stock === 0 ? 'Out of stock' : stock < 5 ? 'Only ' + stock + ' left' : 'In stock',
+      stockCls:'small ' + (stock === 0 ? 'text-secondary' : stock < 5 ? 'text-danger' : 'text-success'),
+      desc: name + ', made for daily use. Short product description from the API goes here.',
+      out: stock === 0, add: () => this.setState(x => ({ cartItems:addTo(x.cartItems, id, 1) })),
+      view: () => set({ screen:'product', id, qty:1, added:false }) }));
+    let list = all.filter(p => (s.cat === 'All' || p.cat === s.cat) && p.name.toLowerCase().includes(s.q.toLowerCase()));
+    if (s.sort !== 'new') list.sort((a,b) => s.sort === 'low' ? a.price - b.price : b.price - a.price);
+    const total = list.length, pageCount = Math.ceil(total / 6), page = Math.min(s.page, pageCount || 1);
+    const loading = s.demo === 'Loading', failed = s.demo === 'Error', empty = s.demo === 'Empty' || (s.demo === 'Loaded' && !total);
+    const sel = all[s.id];
+    const upd = (id, d) => set({ cartItems:s.cartItems.map(i => i.id === id ? { ...i, qty:i.qty+d } : i) });
+    const count = s.cartItems.reduce((t, i) => t + i.qty, 0);
+    const lines = s.cartItems.map(ci => ({ name:all[ci.id].name, qty:ci.qty, price:all[ci.id].price }));
+    const rows = s.cartItems.map(ci => { const p = all[ci.id]; return { name:p.name, unit:money(p.price), line:money(p.price*ci.qty), qty:ci.qty, atMin:ci.qty <= 1, atMax:ci.qty >= p.stock, dec:() => upd(ci.id, -1), inc:() => upd(ci.id, 1), remove:() => set({ cartItems:s.cartItems.filter(i => i.id !== ci.id) }) }; });
+    const cartTotal = money(sum(lines));
+    const f = s.f, bad = { name:!f.name.trim(), address:!f.address.trim(), city:!f.city.trim(), phone:!/^\d{11}$/.test(f.phone) };
+    const fields = [['name','Full name','text','Your name','Enter your full name.'],['address','Address','text','Street and building','Enter your address.'],['city','City','text','City','Enter your city.'],['phone','Phone number','tel','01012345678','Enter an 11-digit phone number.']].map(([key,label,type,ph,msg]) => ({ id:'f-'+key, label, type, ph, msg, value:f[key], cls:'form-control' + (s.submitted && bad[key] ? ' is-invalid' : ''), on:(e) => set({ f:{ ...f, [key]:e.target.value } }) }));
+    const place = () => { if (Object.values(bad).some(Boolean)) return set({ submitted:true }); const id = 1045 + s.orders.filter(o => o.id > 1044).length; set({ orders:[{ id, date:'12 Dec 2026', status:'pending', pay:'Unpaid', address:f.address + ', ' + f.city, phone:f.phone, items:lines }, ...s.orders], cartItems:[], placed:id, submitted:false }); };
+    const ordRows = s.orders.map(o => ({ id:'#' + o.id, date:o.date, total:money(sum(o.items)), pay:o.pay, payCls:'badge rounded-pill ' + (o.pay === 'Paid' ? 'mk-delivered' : 'mk-pending'), status:o.status[0].toUpperCase() + o.status.slice(1), statusCls:'badge rounded-pill mk-' + o.status, view:() => set({ screen:'order', oid:o.id, confirm:false }) }));
+    const o = s.orders.find(x => x.id === s.oid) || s.orders[0];
+    const cur = { id:'#' + o.id, date:o.date, total:money(sum(o.items)), address:o.address, phone:o.phone, pay:o.pay, payCls:'badge rounded-pill ' + (o.pay === 'Paid' ? 'mk-delivered' : 'mk-pending'), status:o.status[0].toUpperCase() + o.status.slice(1), statusCls:'badge rounded-pill mk-' + o.status, items:o.items.map(i => ({ name:i.name, qtyText:i.qty + ' × ' + money(i.price), line:money(i.price*i.qty) })) };
+    const canCancel = o.status === 'pending', locked = o.status === 'processing' || o.status === 'shipped';
+    const setOrderStatus = (st) => set({ orders:s.orders.map(x => x.id === o.id ? { ...x, status:st } : x), confirm:false });
+    const a = s.auth, emailBad = !/^\S+@\S+\.\S+$/.test(a.email);
+    const badL = { email:emailBad, password:a.password.length < 6 };
+    const badR = { name:!a.name.trim(), email:emailBad, password:a.password.length < 8, confirm:!a.confirm || a.confirm !== a.password };
+    const mk = (defs, bad) => defs.map(([key,label,type,ph,msg]) => ({ id:'a-'+key, label, type, ph, msg, value:a[key], cls:'form-control' + (s.authSubmitted && bad[key] ? ' is-invalid' : ''), on:(e) => set({ auth:{ ...a, [key]:e.target.value } }) }));
+    const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : '';
+    const enter = (e) => { if (e.key === 'Enter') go('catalog')(); };
+    const login = () => Object.values(badL).some(Boolean) ? set({ authSubmitted:true }) : set({ user:{ name:cap(a.email.split('@')[0]), email:a.email }, screen:'home', authSubmitted:false, auth:{ name:'', email:'', password:'', confirm:'' } });
+    const register = () => Object.values(badR).some(Boolean) ? set({ authSubmitted:true }) : set({ user:{ name:a.name.trim(), email:a.email }, screen:'home', authSubmitted:false, auth:{ name:'', email:'', password:'', confirm:'' } });
+    const oPageCount = Math.ceil(s.orders.length / 4), oPage = Math.min(s.ordersPage, oPageCount || 1);
+    const ordShown = ordRows.slice((oPage-1)*4, oPage*4);
+    const oPages = Array.from({ length:oPageCount }, (_, i) => ({ n:i+1, cls:'page-item' + (oPage === i+1 ? ' active' : ''), pick:() => set({ ordersPage:i+1 }) }));
+    const u = s.user || { name:'', email:'' };
+    return {
+      hello:s.user ? s.user.name.split(' ')[0] : 'sign in', enter, ordShown, oPages,
+      loginFields:mk([['email','Email','email','you@example.com','Enter a valid email address.'],['password','Password','password','Your password','Password must be at least 6 characters.']], badL),
+      regFields:mk([['name','Full name','text','Your name','Enter your full name.'],['email','Email','email','you@example.com','Enter a valid email address.'],['password','Password','password','At least 8 characters','Password must be at least 8 characters.'],['confirm','Confirm password','password','Repeat password','Passwords do not match.']], badR),
+      doLogin:login, doRegister:register, logout:() => set({ user:null, screen:'home' }), loggedIn:!!s.user, loggedOut:!s.user, u, initial:(u.name || '?')[0].toUpperCase(),
+      count, rows, cartTotal, fields, ordRows, cur, canCancel, locked, hasItems:count > 0, noItems:count === 0, place,
+      isPlaced:s.placed > 0, placedId:'#' + s.placed, showForm:s.placed === 0 && count > 0, showEmpty:s.placed === 0 && count === 0,
+      ask:() => set({ confirm:true }), keep:() => set({ confirm:false }), doCancel:() => setOrderStatus('cancelled'), confirm:s.confirm, notConfirm:!s.confirm,
+      checkoutLines:lines.map(l => ({ name:l.name, qtyText:l.qty + ' × ' + money(l.price), line:money(l.price*l.qty) })),
+      q:s.q, cat:s.cat, sort:s.sort, qty:s.qty, cart:count, added:s.added, sel,
+      tabs:[['home','Home'],['catalog','Catalog'],['product','Product'],['cart','Cart'],['checkout','Checkout'],['orders','My orders'],['order','Order detail'],['login','Login'],['register','Register'],['profile','Profile'],['notfound','404'],['system','Design system']].map(([k,label]) => ({ label, cls:btn(s.screen === k), go:go(k) })),
+      frame:'container-type:inline-size',
+      isHome:s.screen === 'home', isCatalog:s.screen === 'catalog', isProduct:s.screen === 'product', isSystem:s.screen === 'system', isCart:s.screen === 'cart', isLogin:s.screen === 'login', isRegister:s.screen === 'register', isProfile:s.screen === 'profile', isNotFound:s.screen === 'notfound', isCheckout:s.screen === 'checkout', isOrders:s.screen === 'orders', isOrder:s.screen === 'order',
+      goHome:go('home'), goLogin:go('login'), goRegister:go('register'), goAccount:go(s.user ? 'profile' : 'login'), goCart:go('cart'), goCheckout:go('checkout'), goOrders:go('orders'), goCatalog:go('catalog'),
+      setQ:(e) => set({ q:e.target.value, page:1 }), setCat:(e) => set({ cat:e.target.value, page:1 }), setSort:(e) => set({ sort:e.target.value, page:1 }),
+      chips:['All'].concat(["PC & Accessories","Gaming","Men's Clothing","Women's Clothing","Gym & Fitness","Home & Kitchen","Beauty","Books"]).map(label => ({ label: label === 'All' ? '☰ All' : label, cls:'btn btn-sm mk-link' + (s.screen === 'catalog' && s.cat === label ? ' active' : ''), pick:() => set({ cat:label, q:'', page:1, screen:'catalog' }) })),
+      tiles:["PC & Accessories","Gaming","Men's Clothing","Women's Clothing","Gym & Fitness","Home & Kitchen","Beauty","Books"].map(label => ({ label, pick:() => set({ cat:label, q:'', page:1, screen:'catalog' }) })),
+      featured:all.slice(0,4), items:list.slice((page-1)*6, page*6),
+      pages:Array.from({ length:pageCount }, (_, i) => ({ n:i+1, cls:'page-item' + (page === i+1 ? ' active' : ''), pick:() => set({ page:i+1 }) })),
+      countText: loading ? 'Loading products' : (failed || empty) ? '0 results' : 'Showing ' + ((page-1)*6+1) + '–' + Math.min(page*6,total) + ' of ' + total,
+      demos:['Loaded','Loading','Empty','Error'].map(label => ({ label, cls:btn(s.demo === label), pick:() => set({ demo:label }) })),
+      loading, failed, empty, ready: !loading && !failed && !empty, skeletons:[1,2,3],
+      reset:() => set({ demo:'Loaded', q:'', cat:'All', page:1 }),
+      atMin:s.qty <= 1, atMax:s.qty >= sel.stock, soldOut:sel.stock === 0,
+      dec:() => set({ qty:s.qty-1, added:false }), inc:() => set({ qty:s.qty+1, added:false }),
+      add:() => set({ cartItems:addTo(s.cartItems, s.id, s.qty), added:true }),
+      colors:[['Primary','#1E7A4C','--bs-primary'],['Tint','#F1F8F4','--mk-tint'],['Page','#FFFFFF','--bs-body-bg'],['Text','#1A1F1C','--bs-body-color'],['Muted','#5C6660','--bs-secondary-color'],['Border','#E3E8E5','--bs-border-color'],['Hover','#17613C','--bs-link-hover-color'],['Danger','#B3362B','--bs-danger'],['Header','#0F4F3A','.mk-header'],['Subnav','#176349','.mk-subnav'],['Search','#8FE0B5','.mk-search']].map(([name,hex,v]) => ({ name, hex, v, sw:'height:56px;background:' + hex }))
+    };
+  }
+}
+</script>
+</body>
+</html>

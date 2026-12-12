@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Market — tech, fashion, fitness, home and more.">
+    <title>Market — Everything you need, in one place</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="vendor/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/market.css">
+  </head>
+  <body data-page="home" data-root="">
+    <div id="site-header"></div>
+
+    <main>
+      <section class="container pt-3">
+        <div class="mk-tint rounded-4 p-4">
+          <div class="row align-items-center g-3">
+            <div class="col-md-7">
+              <h1 class="h2">Everything you need, in one place</h1>
+              <p class="text-secondary">Tech, fashion, fitness, home and more.</p>
+              <a class="btn btn-primary" href="pages/catalog.html">Shop now</a>
+            </div>
+            <div class="col-md-5">
+              <div class="ratio ratio-21x9">
+                <img class="mk-photo rounded-3" src="images/hero.jpg" alt="Laptop surrounded by shopping and lifestyle products">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container py-4">
+        <h2 class="h4 mb-3">Shop by category</h2>
+        <div class="row g-3 mb-4" id="home-categories" aria-live="polite"></div>
+
+        <h2 class="h4 mb-3">New this week</h2>
+        <div class="row g-3" id="home-featured" aria-live="polite"></div>
+
+        <div class="row g-3 mt-4 border-top pt-3">
+          <div class="col-md-4">
+            <h3 class="h6">Free delivery</h3>
+            <p class="text-secondary small">On orders over EGP 1,500.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6">14-day returns</h3>
+            <p class="text-secondary small">Send it back if it does not fit.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6">Cash on delivery</h3>
+            <p class="text-secondary small">Pay when your order arrives.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
