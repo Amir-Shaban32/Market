@@ -17,8 +17,6 @@ Open <http://localhost:8000> in a browser.
 ```text
 market/
 ├── index.html          # Products and cart views
-├── css/
-│   └── market.css      # Small set of Market styles
 ├── js/
 │   └── app.js          # Product data and all application behavior
 ├── images/             # Original product images
