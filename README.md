@@ -17,11 +17,13 @@ Open <http://localhost:8000> in a browser.
 ```text
 market/
 ├── index.html          # Products and cart views
+├── css/
+│   └── market.css      # Small set of Market styles
 ├── js/
-│   └── app.js          # Product data and all application behavior
-├── images/             # Original product images
+│   └── app.js          # Product data and app behavior
+├── images/             # Original product images used by the catalog
 ├── vendor/
-│   └── bootstrap.min.css
+│   └── bootstrap.min.css # Bootstrap 5 stylesheet
 ├── favicon.ico
 └── favicon.svg
 ```
@@ -32,4 +34,4 @@ market/
 2. Select **Cart** to see quantities, item count, and total price.
 3. Use **Remove** to remove a product, or select **Checkout** to see the confirmation and clear the cart.
 
-The app does not use a backend, network API, npm packages, or a build step.
+The cart is reset when the page is refreshed. The app does not use a backend, network API, npm packages, or a build step.
